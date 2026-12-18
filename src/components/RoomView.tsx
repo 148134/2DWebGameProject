@@ -12,7 +12,7 @@ interface Props {
 }
 
 /** Camera zoom: 1 = whole room visible, 2 = half the room visible. */
-const CAMERA_ZOOM = 1.5
+const CAMERA_ZOOM = 1.8
 /** Higher = camera catches up to the player faster. */
 const CAMERA_STIFFNESS = 8
 
