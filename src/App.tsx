@@ -9,6 +9,9 @@ import { useGameLoop } from './game/useGameLoop'
 import { DialogBox } from './components/DialogBox'
 import { Hud, InteractPrompt } from './components/Hud'
 import { RoomView } from './components/RoomView'
+import { GameStats } from './components/GameStats'
+import { DevPanel } from './components/DevPanel'
+import { useGameState } from './game/useGameState'
 
 const FADE_MS = 260
 const MOVE_KEYS = new Set(['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'])
@@ -17,6 +20,7 @@ const sameNearby = (a: Nearby | null, b: Nearby | null) =>
   a === b || (!!a && !!b && a.kind === b.kind && a.id === b.id)
 
 export default function App() {
+  const { state: game, dispatch } = useGameState()
   const [roomId, setRoomId] = useState(START_ROOM_ID)
   const [player, setPlayer] = useState<PlayerState>(() => ({
     ...rooms[START_ROOM_ID].spawn,
@@ -210,6 +214,7 @@ export default function App() {
       <div className="stage">
         <RoomView room={room} player={player} nearby={nearby} onMoveTo={moveTo} />
         <Hud roomName={room.name} />
+        <GameStats state={game} />
         {!dialogue && <InteractPrompt nearby={nearby} onInteract={interact} />}
 
         <AnimatePresence>
@@ -230,6 +235,8 @@ export default function App() {
           transition={{ duration: FADE_MS / 1000 }}
         />
       </div>
+
+      <DevPanel dispatch={dispatch} />
     </div>
   )
 }
