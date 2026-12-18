@@ -55,6 +55,14 @@ export function findInteractable(pos: Vec, room: RoomDef): Nearby | null {
       best = { gap, nearby: { kind: 'door', id: door.id, label: `Enter ${door.label}` } }
     }
   }
+  for (const prop of room.props) {
+    if (!prop.interactionId) continue
+    const gap = distanceToRect(pos, prop.rect) - PLAYER_RADIUS
+    if (gap <= INTERACT_GAP && (!best || gap < best.gap)) {
+      const label = prop.kind === 'chest' ? 'Inspect treasure chest' : prop.kind === 'signboard' ? 'Read signboard' : 'Inspect tree'
+      best = { gap, nearby: { kind: 'prop', id: prop.id, label } }
+    }
+  }
   for (const npc of room.npcs) {
     const gap = Math.hypot(pos.x - npc.pos.x, pos.y - npc.pos.y) - PLAYER_RADIUS - npc.radius
     if (gap <= INTERACT_GAP && (!best || gap < best.gap)) {

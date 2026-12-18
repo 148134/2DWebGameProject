@@ -26,7 +26,7 @@ export interface NpcDef {
   color: string
 }
 
-export type PropKind = 'pillar' | 'table' | 'rug' | 'banner' | 'shelf' | 'torch' | 'tree' | 'bush' | 'rock' | 'path'
+export type PropKind = 'pillar' | 'table' | 'rug' | 'banner' | 'shelf' | 'torch' | 'tree' | 'bush' | 'rock' | 'path' | 'signboard' | 'chest'
 
 export interface PropDef {
   id: string
@@ -34,6 +34,7 @@ export interface PropDef {
   rect: Rect
   solid: boolean
   color?: string
+  interactionId?: string
 }
 
 export interface RoomDef {
@@ -58,7 +59,7 @@ export interface PlayerState {
 }
 
 export interface Nearby {
-  kind: 'door' | 'npc'
+  kind: 'door' | 'npc' | 'prop'
   id: string
   label: string
 }
