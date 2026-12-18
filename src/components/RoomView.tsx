@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { PLAYER_RADIUS, WORLD_H, WORLD_W } from '../game/constants'
@@ -10,6 +10,11 @@ interface Props {
   nearby: Nearby | null
   onMoveTo: (p: Vec) => void
 }
+
+/** Camera zoom: 1 = whole room visible, 2 = half the room visible. */
+const CAMERA_ZOOM = 1.8
+/** Higher = camera catches up to the player faster. */
+const CAMERA_STIFFNESS = 8
 
 const WALL_SIDE = 30
 const WALL_TOP = 90
@@ -165,6 +170,40 @@ export function RoomView({ room, player, nearby, onMoveTo }: Props) {
   const svgRef = useRef<SVGSVGElement>(null)
   const patternId = `tiles-${room.id}`
 
+  // Camera follows the player, smoothed and clamped so it never shows outside the room.
+  const viewW = WORLD_W / CAMERA_ZOOM
+  const viewH = WORLD_H / CAMERA_ZOOM
+  const targetRef = useRef({ x: player.x, y: player.y })
+  targetRef.current = { x: player.x, y: player.y }
+  const camRef = useRef({ x: player.x, y: player.y, roomId: room.id })
+
+  useEffect(() => {
+    const apply = () => {
+      const c = camRef.current
+      const x = Math.min(Math.max(c.x - viewW / 2, 0), WORLD_W - viewW)
+      const y = Math.min(Math.max(c.y - viewH / 2, 0), WORLD_H - viewH)
+      svgRef.current?.setAttribute('viewBox', `${x} ${y} ${viewW} ${viewH}`)
+    }
+    if (camRef.current.roomId !== room.id) {
+      camRef.current = { ...targetRef.current, roomId: room.id } // snap on room change
+    }
+    apply()
+    let raf = 0
+    let last = performance.now()
+    const tick = (now: number) => {
+      const dt = Math.min((now - last) / 1000, 0.05)
+      last = now
+      const k = 1 - Math.exp(-CAMERA_STIFFNESS * dt)
+      const c = camRef.current
+      c.x += (targetRef.current.x - c.x) * k
+      c.y += (targetRef.current.y - c.y) * k
+      apply()
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [room.id, viewW, viewH])
+
   const handlePointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
     const svg = svgRef.current
     const ctm = svg?.getScreenCTM()
@@ -194,7 +233,7 @@ export function RoomView({ room, player, nearby, onMoveTo }: Props) {
     <svg
       ref={svgRef}
       className="room-svg"
-      viewBox={`0 0 ${WORLD_W} ${WORLD_H}`}
+      viewBox={`0 0 ${viewW} ${viewH}`}
       preserveAspectRatio="xMidYMid meet"
       onPointerDown={handlePointerDown}
       role="img"
