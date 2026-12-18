@@ -186,6 +186,15 @@ export const rooms: Record<string, RoomDef> = {
         to: { roomId: 'great-hall', spawn: { x: 400, y: 400 } },
       },
     ],
-    npcs: [],
+    npcs: [
+      {
+        id: 'captain-rowan',
+        name: 'Captain Rowan',
+        pos: { x: 400, y: 255 },
+        radius: 16,
+        dialogueId: 'captain-rowan',
+        color: '#d97736',
+      },
+    ],
   },
 }
