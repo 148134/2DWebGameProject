@@ -24,6 +24,7 @@ const tree = (id: string, cx: number, cy: number): PropDef => ({
   kind: 'tree',
   rect: { x: cx - 24, y: cy - 34, w: 48, h: 68 },
   solid: true,
+  interactionId: 'courtyard-tree',
 })
 
 const bush = (id: string, cx: number, cy: number): PropDef => ({
@@ -169,6 +170,8 @@ export const rooms: Record<string, RoomDef> = {
       tree('tree-se', 695, 405),
       tree('tree-mid-left', 245, 205),
       tree('tree-mid-right', 555, 205),
+      { id: 'courtyard-sign', kind: 'signboard', rect: { x: 465, y: 125, w: 42, h: 54 }, solid: true, interactionId: 'courtyard-sign' },
+      { id: 'courtyard-chest', kind: 'chest', rect: { x: 455, y: 390, w: 42, h: 30 }, solid: true, interactionId: 'courtyard-chest' },
       bush('bush-west-1', 205, 325),
       bush('bush-west-2', 275, 385),
       bush('bush-east-1', 595, 325),
@@ -181,7 +184,7 @@ export const rooms: Record<string, RoomDef> = {
     doors: [
       {
         id: 'to-hall',
-        label: 'Enter Castle',
+        label: 'Castle Gate',
         rect: { x: 360, y: 15, w: 80, h: 75 },
         to: { roomId: 'great-hall', spawn: { x: 400, y: 400 } },
       },
