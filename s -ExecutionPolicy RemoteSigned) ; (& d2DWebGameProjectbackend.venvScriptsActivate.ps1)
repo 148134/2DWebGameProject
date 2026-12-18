@@ -1,0 +1,47 @@
+[33mcommit f277b861253a400689fe3447b5ba45d4f5e412c8[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Merge: 117f70c 9005f96
+Author: Lorence <l.diolata.148134.tc@umindanao.edu.ph>
+Date:   Fri Dec 18 21:57:13 2026 +0800
+
+    Merge pull request #1 from 148134/feature/castle-courtyard
+    
+    Merge feature/castle-courtyard into main
+
+[33mcommit 9005f96c8ebc4753503f88a89af2d1c2b69f8875[m
+Author: Lorence <l.diolata.148134.tc@umindanao.edu.ph>
+Date:   Fri Dec 18 21:45:18 2026 +0800
+
+    Render outdoor courtyard props and open sky
+
+[33mcommit 0893e247c8de5a3d2afdb714048413152becfaa7[m
+Author: Lorence <l.diolata.148134.tc@umindanao.edu.ph>
+Date:   Fri Dec 18 21:44:58 2026 +0800
+
+    Add outdoor room and prop types
+
+[33mcommit d98328b46b62534a8241e364071c4cb6362c2cd4[m
+Author: Lorence <l.diolata.148134.tc@umindanao.edu.ph>
+Date:   Fri Dec 18 21:44:56 2026 +0800
+
+    Add explorable castle courtyard room
+
+[33mcommit 117f70cc77f3caf04952d4751dec234ca8fa3de6[m
+Author: Claude <noreply@anthropic.com>
+Date:   Fri Dec 18 21:22:07 2026 +0800
+
+    Add game event contract, state reducer, stats HUD and mock event panel
+    
+    Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+    Claude-Session: https://claude.ai/code/session_01E3nAoU3GEwcMYyBwWQ8GfL
+
+[33mcommit faeeb61588d02bb61b821299cc24d535916f4d10[m
+Author: Claude <noreply@anthropic.com>
+Date:   Fri Dec 18 21:13:43 2026 +0800
+
+    Camera follows player with smoothed, clamped zoomed view
+
+[33mcommit 9b8175c11d50aff93290dd6ef9725ab3777b1f01[m
+Author: 148134 <l.diolata.148134.tc@umindanao.edu.ph>
+Date:   Fri Dec 18 20:56:52 2026 +0800
+
+    feat: add walkable castle with spawn room, NPC and enterable rooms.
