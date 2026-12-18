@@ -98,6 +98,41 @@ function PropShape({ prop }: { prop: PropDef }) {
           </circle>
         </g>
       )
+    case 'path':
+      return (
+        <g>
+          <rect x={x} y={y} width={w} height={h} rx={8} fill={prop.color ?? '#b9a27a'} />
+          <path d={w > h ? `M ${x} ${y + h / 2} H ${x + w}` : `M ${x + w / 2} ${y} V ${y + h}`} stroke="#d8c49e" strokeWidth={3} strokeDasharray="10 12" opacity={0.8} />
+        </g>
+      )
+    case 'tree':
+      return (
+        <g>
+          <ellipse cx={x + w / 2} cy={y + h - 2} rx={w / 2 + 5} ry={7} fill="rgba(0,0,0,0.25)" />
+          <rect x={x + w / 2 - 5} y={y + h / 2} width={10} height={h / 2} rx={3} fill="#76502d" />
+          <circle cx={x + w / 2} cy={y + 20} r={w / 2} fill="#245b37" />
+          <circle cx={x + 13} cy={y + 30} r={w / 3} fill="#347a42" />
+          <circle cx={x + w - 13} cy={y + 30} r={w / 3} fill="#3f8a49" />
+          <circle cx={x + w / 2 - 8} cy={y + 12} r={6} fill="#70a85a" opacity={0.7} />
+        </g>
+      )
+    case 'bush':
+      return (
+        <g>
+          <ellipse cx={x + w / 2} cy={y + h - 1} rx={w / 2} ry={5} fill="rgba(0,0,0,0.2)" />
+          <circle cx={x + 12} cy={y + h / 2} r={12} fill="#347a42" />
+          <circle cx={x + w / 2} cy={y + 9} r={14} fill="#438e4c" />
+          <circle cx={x + w - 12} cy={y + h / 2} r={12} fill="#2d693b" />
+        </g>
+      )
+    case 'rock':
+      return (
+        <g>
+          <ellipse cx={x + w / 2} cy={y + h - 1} rx={w / 2} ry={4} fill="rgba(0,0,0,0.2)" />
+          <path d={`M ${x + 2} ${y + h} L ${x + 5} ${y + 9} L ${x + w / 2} ${y + 1} L ${x + w - 3} ${y + 8} L ${x + w - 1} ${y + h} Z`} fill="#8d9691" stroke="#626d68" strokeWidth={2} />
+          <path d={`M ${x + 8} ${y + 10} L ${x + w / 2} ${y + 4}`} stroke="#c5ccc6" strokeWidth={2} opacity={0.7} />
+        </g>
+      )
   }
 }
 
@@ -215,9 +250,9 @@ export function RoomView({ room, player, nearby, onMoveTo }: Props) {
     onMoveTo({ x: p.x, y: p.y })
   }
 
-  const rugs = room.props.filter((p) => p.kind === 'rug')
+  const rugs = room.props.filter((p) => p.kind === 'rug' || p.kind === 'path')
   const wallDecor = room.props.filter((p) => p.kind === 'banner' || p.kind === 'shelf' || p.kind === 'torch')
-  const solids = room.props.filter((p) => p.kind === 'pillar' || p.kind === 'table')
+  const solids = room.props.filter((p) => p.solid)
 
   // Depth-sort everything that stands on the floor by its bottom edge.
   const entities: { y: number; node: ReactNode }[] = [
@@ -271,12 +306,16 @@ export function RoomView({ room, player, nearby, onMoveTo }: Props) {
         </g>
       )}
 
-      {/* Walls */}
-      <rect x={0} y={0} width={WORLD_W} height={WALL_TOP} fill={room.wallColor} />
-      <rect x={0} y={WALL_TOP - 6} width={WORLD_W} height={6} fill="rgba(0,0,0,0.35)" />
-      <rect x={0} y={0} width={WALL_SIDE} height={WORLD_H} fill={room.wallColor} />
-      <rect x={WORLD_W - WALL_SIDE} y={0} width={WALL_SIDE} height={WORLD_H} fill={room.wallColor} />
-      <rect x={0} y={WORLD_H - WALL_SIDE} width={WORLD_W} height={WALL_SIDE} fill={room.wallColor} />
+      {/* Indoor rooms have castle walls; the courtyard is open to the sky. */}
+      {!room.outside && (
+        <g>
+          <rect x={0} y={0} width={WORLD_W} height={WALL_TOP} fill={room.wallColor} />
+          <rect x={0} y={WALL_TOP - 6} width={WORLD_W} height={6} fill="rgba(0,0,0,0.35)" />
+          <rect x={0} y={0} width={WALL_SIDE} height={WORLD_H} fill={room.wallColor} />
+          <rect x={WORLD_W - WALL_SIDE} y={0} width={WALL_SIDE} height={WORLD_H} fill={room.wallColor} />
+          <rect x={0} y={WORLD_H - WALL_SIDE} width={WORLD_W} height={WALL_SIDE} fill={room.wallColor} />
+        </g>
+      )}
 
       {wallDecor.map((p) => (
         <PropShape key={p.id} prop={p} />

@@ -19,6 +19,27 @@ const torch = (id: string, cx: number): PropDef => ({
   solid: false,
 })
 
+const tree = (id: string, cx: number, cy: number): PropDef => ({
+  id,
+  kind: 'tree',
+  rect: { x: cx - 24, y: cy - 34, w: 48, h: 68 },
+  solid: true,
+})
+
+const bush = (id: string, cx: number, cy: number): PropDef => ({
+  id,
+  kind: 'bush',
+  rect: { x: cx - 22, y: cy - 16, w: 44, h: 32 },
+  solid: true,
+})
+
+const rock = (id: string, cx: number, cy: number): PropDef => ({
+  id,
+  kind: 'rock',
+  rect: { x: cx - 15, y: cy - 11, w: 30, h: 22 },
+  solid: true,
+})
+
 export const rooms: Record<string, RoomDef> = {
   'great-hall': {
     id: 'great-hall',
@@ -53,6 +74,12 @@ export const rooms: Record<string, RoomDef> = {
         label: 'East Chamber',
         rect: { x: 610, y: 15, w: 80, h: 75 },
         to: { roomId: 'east-chamber', spawn: { x: 650, y: 130 } },
+      },
+      {
+        id: 'to-courtyard',
+        label: 'Castle Courtyard',
+        rect: { x: 360, y: 420, w: 80, h: 50 },
+        to: { roomId: 'castle-courtyard', spawn: { x: 400, y: 125 } },
       },
     ],
     npcs: [
@@ -119,6 +146,44 @@ export const rooms: Record<string, RoomDef> = {
         label: 'Great Hall',
         rect: { x: 610, y: 15, w: 80, h: 75 },
         to: { roomId: 'great-hall', spawn: { x: 650, y: 130 } },
+      },
+    ],
+    npcs: [],
+  },
+
+  'castle-courtyard': {
+    id: 'castle-courtyard',
+    name: 'Castle Courtyard',
+    floorColor: '#56864a',
+    floorLine: '#659653',
+    wallColor: '#315b35',
+    outside: true,
+    bounds: BOUNDS,
+    spawn: { x: 400, y: 125 },
+    props: [
+      { id: 'main-path', kind: 'path', rect: { x: 350, y: 12, w: 100, h: 458 }, solid: false, color: '#b9a27a' },
+      { id: 'cross-path', kind: 'path', rect: { x: 30, y: 300, w: 740, h: 65 }, solid: false, color: '#b9a27a' },
+      tree('tree-nw', 105, 155),
+      tree('tree-ne', 695, 155),
+      tree('tree-sw', 105, 405),
+      tree('tree-se', 695, 405),
+      tree('tree-mid-left', 245, 205),
+      tree('tree-mid-right', 555, 205),
+      bush('bush-west-1', 205, 325),
+      bush('bush-west-2', 275, 385),
+      bush('bush-east-1', 595, 325),
+      bush('bush-east-2', 525, 385),
+      rock('rock-1', 170, 245),
+      rock('rock-2', 635, 245),
+      rock('rock-3', 310, 115),
+      rock('rock-4', 490, 115),
+    ],
+    doors: [
+      {
+        id: 'to-hall',
+        label: 'Enter Castle',
+        rect: { x: 360, y: 15, w: 80, h: 75 },
+        to: { roomId: 'great-hall', spawn: { x: 400, y: 400 } },
       },
     ],
     npcs: [],
