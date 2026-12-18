@@ -74,4 +74,25 @@ export const dialogues: Record<string, DialogueTree> = {
       ],
     },
   },
+  'courtyard-sign': {
+    start: {
+      speaker: 'Courtyard Sign',
+      text: 'WELCOME TO THE CASTLE COURTYARD. Follow the stone paths, speak with Captain Rowan, and use the Castle Gate to return to the Great Hall.',
+      choices: [{ label: 'Close', next: null }],
+    },
+  },
+  'courtyard-tree': {
+    start: {
+      speaker: 'Old Courtyard Tree',
+      text: 'The tree has stood here for many seasons. Its broad branches provide a quiet place to rest.',
+      choices: [{ label: 'Close', next: null }],
+    },
+  },
+  'courtyard-chest': {
+    start: {
+      speaker: 'Old Treasure Chest',
+      text: 'The chest is firmly locked. It looks decorative for now, but perhaps it will have a purpose someday.',
+      choices: [{ label: 'Close', next: null }],
+    },
+  },
 }
