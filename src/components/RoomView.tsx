@@ -19,8 +19,9 @@ const CAMERA_STIFFNESS = 8
 const WALL_SIDE = 30
 const WALL_TOP = 90
 
-function PropShape({ prop }: { prop: PropDef }) {
+function PropShape({ prop, active = false }: { prop: PropDef; active?: boolean }) {
   const { x, y, w, h } = prop.rect
+  const highlight = active ? <rect x={x - 5} y={y - 5} width={w + 10} height={h + 10} rx={7} fill="none" stroke="#ffd166" strokeWidth={3} strokeDasharray="5 3" /> : null
   switch (prop.kind) {
     case 'rug':
       return (
@@ -108,6 +109,7 @@ function PropShape({ prop }: { prop: PropDef }) {
     case 'tree':
       return (
         <g>
+          {highlight}
           <ellipse cx={x + w / 2} cy={y + h - 2} rx={w / 2 + 5} ry={7} fill="rgba(0,0,0,0.25)" />
           <rect x={x + w / 2 - 5} y={y + h / 2} width={10} height={h / 2} rx={3} fill="#76502d" />
           <circle cx={x + w / 2} cy={y + 20} r={w / 2} fill="#245b37" />
@@ -125,9 +127,28 @@ function PropShape({ prop }: { prop: PropDef }) {
           <circle cx={x + w - 12} cy={y + h / 2} r={12} fill="#2d693b" />
         </g>
       )
+    case 'signboard':
+      return (
+        <g>
+          {highlight}
+          <rect x={x + w / 2 - 3} y={y + 20} width={6} height={h - 20} fill="#76502d" />
+          <rect x={x} y={y} width={w} height={30} rx={4} fill="#9a6738" stroke="#59391f" strokeWidth={3} />
+          <text x={x + w / 2} y={y + 19} textAnchor="middle" fontSize={10} fontWeight={700} fill="#fff1c7">INFO</text>
+        </g>
+      )
+    case 'chest':
+      return (
+        <g>
+          {highlight}
+          <rect x={x} y={y + 8} width={w} height={h - 8} rx={5} fill="#8a552d" stroke="#4e2f18" strokeWidth={3} />
+          <path d={`M ${x + 2} ${y + 11} Q ${x + w / 2} ${y - 7} ${x + w - 2} ${y + 11} Z`} fill="#a96c38" stroke="#4e2f18" strokeWidth={3} />
+          <rect x={x + w / 2 - 4} y={y + 12} width={8} height={11} rx={2} fill="#e9c46a" />
+        </g>
+      )
     case 'rock':
       return (
         <g>
+          {highlight}
           <ellipse cx={x + w / 2} cy={y + h - 1} rx={w / 2} ry={4} fill="rgba(0,0,0,0.2)" />
           <path d={`M ${x + 2} ${y + h} L ${x + 5} ${y + 9} L ${x + w / 2} ${y + 1} L ${x + w - 3} ${y + 8} L ${x + w - 1} ${y + h} Z`} fill="#8d9691" stroke="#626d68" strokeWidth={2} />
           <path d={`M ${x + 8} ${y + 10} L ${x + w / 2} ${y + 4}`} stroke="#c5ccc6" strokeWidth={2} opacity={0.7} />
@@ -256,7 +277,7 @@ export function RoomView({ room, player, nearby, onMoveTo }: Props) {
 
   // Depth-sort everything that stands on the floor by its bottom edge.
   const entities: { y: number; node: ReactNode }[] = [
-    ...solids.map((p) => ({ y: p.rect.y + p.rect.h, node: <PropShape key={p.id} prop={p} /> })),
+    ...solids.map((p) => ({ y: p.rect.y + p.rect.h, node: <PropShape key={p.id} prop={p} active={nearby?.kind === 'prop' && nearby.id === p.id} /> })),
     ...room.npcs.map((n) => ({
       y: n.pos.y + n.radius,
       node: <Npc key={n.id} npc={n} active={nearby?.kind === 'npc' && nearby.id === n.id} />,
