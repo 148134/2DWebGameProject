@@ -89,7 +89,15 @@ export default function App() {
     const target = findInteractable(posRef.current, current)
     if (!target) return
 
-    if (target.kind === 'npc') {
+    if (target.kind === 'prop') {
+      const prop = current.props.find((item) => item.id === target.id)
+      const dialogueId = prop?.interactionId
+      if (!dialogueId || !dialogues[dialogueId]?.start) return
+      targetRef.current = null
+      const opened = { dialogueId, nodeId: 'start' }
+      dialogueRef.current = opened
+      setDialogue(opened)
+    } else if (target.kind === 'npc') {
       const npc = current.npcs.find((n) => n.id === target.id)
       if (!npc || !dialogues[npc.dialogueId]?.start) return
       targetRef.current = null
